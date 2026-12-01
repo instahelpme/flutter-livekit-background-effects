@@ -89,6 +89,9 @@ jobs:
         with:
           cache: true
           flutter-version: 3.47.9
+      - name: clean flutter workspace
+        working-directory: livekit_background_effects/example
+        run: flutter clean
       - name: Install project dependencies
         working-directory: livekit_background_effects/example
         run: flutter pub get
