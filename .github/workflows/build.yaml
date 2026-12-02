@@ -90,8 +90,24 @@ jobs:
           cache: true
           flutter-version: 3.47.9
       - name: clean flutter workspace
-        working-directory: livekit_background_effects/example
-        run: flutter clean
+        working-directory: livekit_background_effects
+        run: flutter clean --include-example
+      # `flutter clean` does not touch Xcode's DerivedData. On the self-hosted
+      # runner it survives between jobs and keeps precompiled Swift modules
+      # (Flutter-*.pcm) built against an older Flutter.framework, which breaks
+      # the build with "has been modified since the module file ... was built".
+      # Only remove DerivedData belonging to this checkout, since several
+      # runners share the same user and DerivedData folder.
+      - name: clear Xcode DerivedData for this workspace
+        run: |
+          shopt -s nullglob
+          for d in "$HOME"/Library/Developer/Xcode/DerivedData/Runner-*; do
+            ws=$(/usr/libexec/PlistBuddy -c 'Print :WorkspacePath' "$d/info.plist" 2>/dev/null || true)
+            if [[ "$ws" == "$GITHUB_WORKSPACE"/* ]]; then
+              echo "Removing $d ($ws)"
+              rm -rf "$d"
+            fi
+          done
       - name: Install project dependencies
         working-directory: livekit_background_effects/example
         run: flutter pub get
