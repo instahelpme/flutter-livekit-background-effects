@@ -6,6 +6,9 @@
  * file, You can obtain one at https://mozilla.org/MPL/2.0/.
  */
 
+// TODO: migrate to package:material_ui once livekit_components supports it
+// (its ThemeData is not compatible with material_ui's yet).
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:livekit_background_effects/livekit_background_effects.dart';
 import 'package:livekit_components/livekit_components.dart';

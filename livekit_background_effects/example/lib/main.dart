@@ -13,6 +13,9 @@
 // limitations under the License.
 
 import 'package:flutter/foundation.dart';
+// TODO: migrate to package:material_ui once livekit_components supports it
+// (its ThemeData is not compatible with material_ui's yet).
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:livekit_background_effects_example/blurring.dart';
 import 'package:livekit_components/livekit_components.dart';
