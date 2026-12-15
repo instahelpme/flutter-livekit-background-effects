@@ -67,7 +67,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: subosito/flutter-action@v2
         with:
-          cache: true
+          cache: false
           flutter-version: 3.50.3
       - name: Install project dependencies
         working-directory: livekit_background_effects/example
@@ -87,7 +87,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: subosito/flutter-action@v2
         with:
-          cache: true
+          cache: false
           flutter-version: 3.50.3
       - name: clean flutter workspace
         working-directory: livekit_background_effects
